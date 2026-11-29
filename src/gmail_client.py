@@ -43,6 +43,21 @@ _SCOPES = [
 ]
 
 
+def save_token(token_path: Path, creds: Credentials) -> None:
+    """Write the token cache atomically.
+
+    A plain write_text truncates the file before writing, so a failed write
+    (e.g. disk full) leaves an empty token and every later run fails to load it.
+    Writing a sibling temp file and swapping it in keeps the old token on failure.
+    """
+    tmp_path = token_path.with_name(token_path.name + ".tmp")
+    try:
+        tmp_path.write_text(creds.to_json(), encoding="utf-8")
+        os.replace(tmp_path, token_path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
 def _get_credentials() -> Credentials:
     """Load cached OAuth credentials or run the desktop consent flow.
 
@@ -102,7 +117,7 @@ def _get_credentials() -> Credentials:
 
         log.info("[_get_credentials] Writing new token to %s", token_path)
         try:
-            token_path.write_text(creds.to_json(), encoding="utf-8")
+            save_token(token_path, creds)
             log.info("[_get_credentials] ✓ Token cached")
         except Exception as exc:
             log.exception("[_get_credentials] ✗ Failed to cache token")

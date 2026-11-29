@@ -15,7 +15,7 @@ from google.oauth2.credentials import Credentials
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
 import security_config
-from gmail_client import _SCOPES, send_email
+from gmail_client import _SCOPES, save_token, send_email
 
 log = logging.getLogger(__name__)
 
@@ -73,7 +73,7 @@ def check_token_expiration() -> dict | None:
 
     try:
         creds.refresh(Request())
-        token_path.write_text(creds.to_json(), encoding="utf-8")
+        save_token(token_path, creds)
         log.info("[token_monitor] ✓ Token refreshed successfully — healthy")
         return result
     except Exception as exc:
