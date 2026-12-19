@@ -5,7 +5,6 @@
 
 digests:
   - profiles/digest_business.yaml
-  - profiles/digest_investment.yaml
   - profiles/digest_miscellaneous.yaml
   - profiles/digest_personal.yaml
   - profiles/digest_professional.yaml

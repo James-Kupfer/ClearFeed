@@ -8,13 +8,13 @@ ClearFeed watches a Gmail inbox, has an LLM read and classify every new email, a
 
 Three outputs, same underlying pipeline:
 
-- **Digests** — a recurring email that rolls up everything matching a rule into one readable brief. Example: `profiles/digest_investment.yaml` sends a weekly "Investment Digest" — every email tagged `Investment` from the past week, condensed to a couple of sentences with a link back to the source. 
+- **Digests** — a recurring email that rolls up everything matching a rule into one readable brief. Example: `profiles/digest_business.yaml` sends a weekly "Business Digest" — every email labelled `Business` from the past week, condensed to a couple of sentences with a link back to the source. 
 - **Actions** — turns a matching email into a task with an actual recommendation, not just a copy of the email. Example: `profiles/task_connection.yaml` watches for LinkedIn connection requests and creates a Todoist task like "Set up a meeting with Jane Doe." An investment-tagged email with a material update might produce "Review the deep value thesis of XYZ Company" instead of just landing in your inbox unread.
 - **Exports** — a point-in-time spreadsheet snapshot of matching emails, for when you want to work the data outside the pipeline. Example: `profiles/job_export.yaml` dumps every email tagged `job_search` or `recruiter` from the last two days into an `.xlsx` — sender, summary, link — for offline review or import elsewhere.
 
 Adding a new digest, action, or export is normally just one new YAML file — no code.
 
-Each digest and action carries its own prompt, written by you and inlined right in the YAML — so you're not stuck with a generic summary. Want the Investment Digest to focus on a specific market sector? Want connection-request tasks phrased as a one-line intro pitch instead of "reply to X"? Edit the prompt. Every profile is a fully custom view of your inbox, tuned to exactly what you want to see and how you want it framed.
+Each digest and action carries its own prompt, written by you and inlined right in the YAML — so you're not stuck with a generic summary. Want the Business Digest to focus on a specific market sector? Want connection-request tasks phrased as a one-line intro pitch instead of "reply to X"? Edit the prompt. Every profile is a fully custom view of your inbox, tuned to exactly what you want to see and how you want it framed.
 
 Concretely, the flow for one email looks like:
 
@@ -129,7 +129,7 @@ whole profile if a `DigestRun` already exists since the last scheduled fire
 time — lets a task poll more often than the digest should actually send.
 Currently only `weekly_saturday` (most recent Saturday 05:00 CST) is
 supported (`dispatch._last_schedule_anchor`); e.g.
-`profiles/digest_investment.yaml` sets `dedup_schedule: weekly_saturday` so a
+`profiles/digest_business.yaml` sets `dedup_schedule: weekly_saturday` so a
 frequently-polled task still only sends one email per week.
 
 ### Action profile (`kind: action`)
@@ -331,7 +331,7 @@ pip install -r requirements.txt
 clearfeed.bat ingest
 
 :: Dispatch a digest
-clearfeed.bat dispatch profiles\digest_investment.yaml
+clearfeed.bat dispatch profiles\digest_business.yaml
 
 :: One full cycle, as the scheduled service runs it (token check, ingest, post-ingest actions)
 clearfeed.bat cycle
