@@ -1,5 +1,18 @@
 # Change Log
 
+## 2026-12-19 - Merge the Investment digest into the Business digest
+
+**Type**: change
+**Files**: profiles/digest_business.yaml, profiles/digest_investment.yaml (deleted), orchestration/digest.yaml, README.md
+
+Both digests read the `Business` label and split it by a corporate-news tag list. They are now one `digest_business` profile.
+
+- SQL: every complete, non-`actionable` `Business` record from the last 240 hours. The tag-list split is removed. Format is `json`.
+- The 24-hour `legacy` window from `digest_investment` is dropped: all records in the window are reportable, with prior digests handling repeats. This matches the old Business digest.
+- Model: `opus`, which the Investment digest used. The merged prompt is the larger and more complex of the two.
+- Prompt: one scope with two families (corporate & industry news; markets & investment). Sections run Macro & Global Themes, then corporate categories, then markets by Type, with Equity by Sector. The cross-digest routing rules are removed. A corporate development and its market reading are now one item under the corporate category. Investment's taxonomy, evidence-discipline rule, market-consequence requirement, nested holding bullets, and worked examples are kept. Anchor slug is `biz`.
+- Transitional `Prior Investment Digests` band reads `digest_investment` outputs for 30 days so their items are not re-reported. Remove it after that.
+
 ## 2026-10-17 - Tighten `actionable` for thesis commentary
 
 **Type**: fix
